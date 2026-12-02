@@ -17,7 +17,7 @@ This is a developer preview. Coverage of architectures and code patterns is unev
 
 ## Download
 
-The current version is [v0.1.0-preview.2](https://github.com/Mantaworks/lithosphere-releases/releases/tag/v0.1.0-preview.2).
+The current version is [v0.1.0-preview.2](https://github.com/Mantaworks/lithosphere/releases/tag/v0.1.0-preview.2).
 
 `Lithosphere-0.1.0-preview.2-macos-arm64.zip` contains the desktop app and the CLI.
 
@@ -95,8 +95,8 @@ This source snapshot corresponds to preview.2.
 Building the command-line tool requires stable Rust 1.95 or newer.
 
 ```sh
-git clone https://github.com/Mantaworks/lithosphere-releases.git
-cd lithosphere-releases
+git clone https://github.com/Mantaworks/lithosphere.git
+cd lithosphere
 cargo build --locked -p lithosphere-cli
 ```
 
