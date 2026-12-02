@@ -1,0 +1,13 @@
+[package]
+name = "lithosphere-runtime"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+lithosphere-float = { path = "../lithosphere-float" }
+lithosphere-lanes = { path = "../lithosphere-lanes" }

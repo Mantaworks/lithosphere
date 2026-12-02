@@ -1,0 +1,33 @@
+[package]
+name = "lithosphere-engine"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+schema = ["dep:schemars"]
+
+[dependencies]
+lithosphere-float = { path = "../lithosphere-float" }
+lithosphere-lanes = { path = "../lithosphere-lanes", features = ["serde"] }
+serde.workspace = true
+serde_json.workspace = true
+object.workspace = true
+iced-x86.workspace = true
+sha2.workspace = true
+gimli = { version = "=0.34.0", default-features = false, features = ["read", "std"] }
+lang-c = "=0.15.1"
+flate2 = { version = "=1.1.9", default-features = false, features = ["rust_backend"] }
+yaxpeax-arm = { version = "=0.5.0", default-features = false, features = ["std", "fmt", "non-exhaustive-enums"] }
+yaxpeax-arch = { version = "=0.3.1", default-features = false, features = ["std"] }
+pdb = { version = "=0.8.0", path = "../../vendor/pdb" }
+# Keep the PDB reader's GUID representation stable.
+uuid = "=1.18.1"
+regex = "=1.13.1"
+cpp_demangle = "=0.5.1"
+rustc-demangle = "=0.1.28"
+schemars = { version = "=1.2.3", optional = true }
+yara-x = { version = "=1.22.1", path = "../../vendor/yara-x-1.22.1", default-features = false, features = ["constant-folding", "exact-atoms", "fast-regexp", "pulley", "math-module", "string-module", "hash-module", "elf-module", "pe-module", "macho-module"] }
+# YARA-X's signature reader needs this API; RSA rc.22 no longer enables it by default.
+rsa = { version = "=0.10.0-rc.22", features = ["pkcs1v15"] }

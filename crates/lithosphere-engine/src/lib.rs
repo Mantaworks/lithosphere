@@ -1,0 +1,46 @@
+//! Native, headless binary analysis. No process execution or UI dependencies.
+
+pub mod abi;
+pub mod architecture;
+pub mod assembly;
+pub mod atomic;
+pub mod cfg;
+pub mod codegen;
+pub mod context;
+pub mod control_recovery;
+pub mod data;
+pub mod decode;
+pub mod discovery;
+pub mod emulation;
+pub mod export;
+pub mod formats;
+pub mod high;
+pub mod image;
+pub mod image_linkage;
+pub mod interpreter;
+pub mod ir;
+pub mod language;
+pub mod lift;
+pub mod memory;
+mod memory_codegen;
+pub mod neon;
+pub mod patch;
+pub mod program;
+pub mod protection;
+pub mod rebase;
+pub mod recognition;
+pub mod relocation;
+pub mod rewrite;
+pub mod slicing;
+pub mod ssa;
+pub mod stack;
+pub mod structure;
+pub mod symbolic;
+pub mod system;
+pub mod transfer;
+pub mod types;
+pub mod unwind;
+pub mod vector;
+
+pub use decode::{decode, InstructionView};
+pub use image::*;

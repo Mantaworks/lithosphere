@@ -88,6 +88,28 @@ Configure your MCP client to launch Lithosphere over stdio. Use absolute paths f
 
 The server is read-only by default. To let the agent write analyst changes such as names and types, add `--write` to the `serve` arguments.
 
+## Build from source
+
+This source snapshot corresponds to preview.2.
+
+Building the command-line tool requires stable Rust 1.95 or newer.
+
+```sh
+git clone https://github.com/Mantaworks/lithosphere-releases.git
+cd lithosphere-releases
+cargo build --locked -p lithosphere-cli
+```
+
+The CLI is written to `target/debug/lithosphere`.
+
+You can also build the desktop app from source. It requires full Xcode and the pinned Rust 1.97.1 toolchain.
+
+```sh
+(cd desktop && DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer cargo build --locked)
+```
+
+The desktop app is written to `desktop/target/debug/lithosphere-desktop`.
+
 ## Third-party notices
 
 The app bundle includes third-party notices in `Lithosphere.app/Contents/Resources/ThirdPartyNotices`. See also the [license texts](licenses/).

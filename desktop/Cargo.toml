@@ -1,0 +1,58 @@
+[package]
+name = "lithosphere-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.11", default-features = false, features = ["font-kit", "profiler"] }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.11", features = ["font-kit", "runtime_shaders"] }
+gpui-component = "=0.9.0"
+async-channel = "=2.5.0"
+lithosphere-engine = { path = "../crates/lithosphere-engine" }
+lithosphere-app = { path = "../crates/lithosphere-app" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The platform crate leaves both Linux window transports disabled by default.
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.11", default-features = false, features = ["x11", "wayland"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.dev.package.yara-x-parser]
+opt-level = 1
+
+# Matched native scrolling reduced CPU draw cost with framework optimization.
+[profile.dev.package.gpui-pre]
+opt-level = 2
+
+# Native scroll sampling also locates element/prepaint work in the component
+# foundation. Compare the same bounded native interval after optimizing it.
+[profile.dev.package.gpui-base]
+opt-level = 2
+
+# Native saved-project sampling found substantial software SHA-256 work while
+# validating/reconstructing the immutable artifact. Keep the identity checks;
+# compare optimized hashing against the same pinned project and byte digest.
+[profile.dev.package.sha2]
+opt-level = 2
+
+# The same reopen sample locates remaining work in native recursive discovery.
+# Preserve its work limits and results while measuring optimized engine code.
+[profile.dev.package.lithosphere-engine]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[patch.crates-io]
+gpui-pre-macos = { path = "vendor/gpui-pre-macos-0.3.11" }

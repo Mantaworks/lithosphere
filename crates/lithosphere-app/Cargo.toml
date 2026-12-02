@@ -1,0 +1,19 @@
+[package]
+name = "lithosphere-app"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lithosphere-engine = { path = "../lithosphere-engine", features = ["schema"] }
+lithosphere-debugger = { path = "../lithosphere-debugger" }
+lithosphere-instrumentation = { path = "../lithosphere-instrumentation" }
+lithosphere-replay = { path = "../lithosphere-replay" }
+lithosphere-sdk = { path = "../lithosphere-sdk", features = ["schema"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+rusqlite = { version = "=0.37.0", features = ["bundled", "backup", "hooks"] }
+schemars = "=1.2.3"
+libc = "=0.2.191"
